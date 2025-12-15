@@ -1,0 +1,49 @@
+<div class="container auth-container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4">Login to Trade Hub</h3>
+
+          @if (errorMessage) {
+            <div class="alert alert-danger">{{ errorMessage }}</div>
+          }
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input
+                class="form-control"
+                type="text"
+                formControlName="username"
+                [class.is-invalid]="
+                  loginForm.controls.username.invalid && loginForm.controls.username.touched
+                "
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input
+                class="form-control"
+                type="password"
+                formControlName="password"
+                [class.is-invalid]="
+                  loginForm.controls.password.invalid && loginForm.controls.password.touched
+                "
+              />
+            </div>
+
+            <button class="btn btn-primary w-100" type="submit" [disabled]="loginForm.invalid || loading">
+              {{ loading ? 'Signing in...' : 'Sign in' }}
+            </button>
+          </form>
+
+          <p class="text-center mt-3">
+            <a [routerLink]="['/register']">Don't have an account? Register</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

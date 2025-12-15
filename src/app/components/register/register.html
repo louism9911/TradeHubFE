@@ -1,0 +1,53 @@
+<div class="container auth-container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4">Create your Trade Hub account</h3>
+
+          @if (errorMessage) {
+            <div class="alert alert-danger">{{ errorMessage }}</div>
+          }
+
+          @if (successMessage) {
+            <div class="alert alert-success">{{ successMessage }}</div>
+          }
+
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input
+                class="form-control"
+                type="text"
+                formControlName="username"
+                [class.is-invalid]="
+                  registerForm.controls.username.invalid && registerForm.controls.username.touched
+                "
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input
+                class="form-control"
+                type="password"
+                formControlName="password"
+                [class.is-invalid]="
+                  registerForm.controls.password.invalid && registerForm.controls.password.touched
+                "
+              />
+            </div>
+
+            <button class="btn btn-success w-100" type="submit" [disabled]="registerForm.invalid || loading">
+              {{ loading ? 'Creating...' : 'Create Account' }}
+            </button>
+          </form>
+
+          <p class="text-center mt-3">
+            <a [routerLink]="['/login']">Already have an account? Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

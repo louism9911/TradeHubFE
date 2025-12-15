@@ -1,0 +1,100 @@
+<div class="container trade-form-container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <p class="text-uppercase small text-muted mb-1">{{ isEditMode ? 'Edit Trade' : 'New Trade' }}</p>
+            <h3 class="mb-0">Trade Details</h3>
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger">{{ errorMessage }}</div>
+        }
+
+        @if (successMessage) {
+          <div class="alert alert-success">{{ successMessage }}</div>
+        }
+
+        <form [formGroup]="tradeForm" (ngSubmit)="onSubmit()" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Symbol</label>
+            <select class="form-select" formControlName="symbol">
+              @for (symbol of tradeData.symbols; track symbol) {
+                <option [ngValue]="symbol">{{ symbol }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Type</label>
+            <select class="form-select" formControlName="type">
+              <option value="buy">Buy</option>
+              <option value="sell">Sell</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Lots</label>
+            <input type="number" class="form-control" formControlName="lots" min="0" step="0.01" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Entry Type</label>
+            <select class="form-select" formControlName="entry_type">
+              @for (entry of tradeData.entryTypes; track entry) {
+                <option [ngValue]="entry">{{ entry }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Open Price</label>
+            <input type="number" class="form-control" formControlName="open_price" step="0.0001" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Close Price</label>
+            <input type="number" class="form-control" formControlName="close_price" step="0.0001" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Profit</label>
+            <input type="number" class="form-control" formControlName="profit" step="0.01" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Emotional State</label>
+            <select class="form-select" formControlName="emotional_state">
+              @for (emotion of tradeData.emotionalStates; track emotion) {
+                <option [ngValue]="emotion">{{ emotion }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Strategy</label>
+            <select class="form-select" formControlName="strategy">
+              @for (strategy of tradeData.strategies; track strategy) {
+                <option [ngValue]="strategy">{{ strategy }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Notes</label>
+            <textarea rows="4" class="form-control" formControlName="notes" placeholder="What did you learn?"></textarea>
+          </div>
+
+          <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+            <button class="btn btn-outline-secondary" type="button" [routerLink]="['/trades']">Cancel</button>
+            <button class="btn btn-primary" type="submit" [disabled]="tradeForm.invalid || loading">
+              {{ loading ? 'Saving...' : 'Save Trade' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
